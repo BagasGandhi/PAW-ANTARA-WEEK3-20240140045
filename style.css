@@ -1,0 +1,219 @@
+:root {
+  --primary: #3e2723;
+  --secondary: #6f4e37;
+  --accent: #e8a33d;
+  --bg: #fff8f0;
+  --card: #ffffff;
+  --text: #3e2723;
+  --muted: #7a6a5f;
+  --radius: 18px;
+  --shadow: 0 14px 32px rgba(62, 39, 35, 0.15);
+}
+
+/* ===========================================
+   BOX MODEL
+   Reset dasar agar padding & border tidak
+   menambah lebar elemen (box-sizing).
+=========================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+/* ===========================================
+   FLEXBOX
+   Digunakan pada header/navbar agar logo dan
+   menu navigasi sejajar horizontal dan rapi.
+=========================================== */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 5vw;
+  background: var(--card);
+  box-shadow: 0 4px 16px rgba(62, 39, 35, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+
+.nav {
+  display: flex; /* FLEXBOX: menu nav dibuat sejajar & bisa wrap di layar kecil */
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+/* ===========================================
+   GRID
+   Hero section dibagi 2 kolom: teks & kartu promo
+=========================================== */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 4rem 5vw;
+}
+
+.hero h1,
+.section h2 {
+  color: var(--primary);
+  line-height: 1.15;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 0.3rem 0 1rem;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+.button {
+  display: inline-block;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1.3rem;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ===========================================
+   BOX MODEL
+   Card menggunakan padding, border, dan
+   border-radius yang konsisten (box model jelas)
+=========================================== */
+.hero-card,
+.feature-card,
+.info-card {
+  background: var(--card);
+  border: 2px solid rgba(232, 163, 61, 0.3);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.badge {
+  display: inline-flex;
+  background: #fdecd2;
+  color: #8a5300;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.section {
+  padding: 3rem 5vw;
+}
+
+.section-heading {
+  max-width: 640px;
+  margin-bottom: 1.5rem;
+}
+
+/* ===========================================
+   GRID
+   Daftar menu ditampilkan dalam grid kartu
+   agar rapi dan otomatis menyesuaikan kolom
+=========================================== */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.feature-card h3 {
+  color: var(--secondary);
+  margin-top: 0;
+}
+
+/* ===========================================
+   GRID
+   Section "Kenapa Kami" dibagi 2 kolom sejajar
+=========================================== */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* ===========================================
+   MEDIA QUERY
+   Tampilan menyesuaikan untuk layar kecil (mobile):
+   navbar jadi vertikal, grid berubah jadi 1 kolom
+=========================================== */
+@media (max-width: 800px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero {
+    padding-top: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
